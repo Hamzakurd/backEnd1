@@ -6,6 +6,8 @@ const categorySchema = new mongoose.Schema(
             type:String ,
             required:true,
             unique : true,
+            minlength:3,
+            maxlength:20
         },
         description:{
             type:String ,
