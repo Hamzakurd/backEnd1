@@ -1,5 +1,5 @@
-import Product from "../../model/product.Model.js";
-import Categories from "../../model/categories.Model.js";
+import Product from "../model/product.Model.js";
+import Categories from "../model/categories.Model.js";
 
 export const createProducts = async (req, res) => {
     try {
@@ -148,17 +148,16 @@ export const updateProduct = async (req,res)=>{
         if(!isExist){
             return res.status(404).json({message:"not exist"})
         }
-        if (!name || !cat) {
-            return res.status(400).json({
-                message: "please enter a name and choose category"
-            });
-        }
-
-        if (name.length < 3) {
+       
+        if (name){
+            if (name.length < 3) {
             return res.status(400).json({
                 message: "please enter a valid name"
             });
         }
+
+        }
+        
         if (cat){
             const category = await Categories.findById(cat)
             if(!category){

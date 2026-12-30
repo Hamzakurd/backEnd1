@@ -1,8 +1,7 @@
-import Category from "../../model/categories.Model.js";
-import Categories from "../../model/categories.Model.js"
+import Category from "../model/categories.Model.js";
 export const getAllCategories = async(req,res)=>{
     try{
-        const categories = await Categories.find()
+        const categories = await Category.find()
         console.log(categories)
         return res.status(200).json({message: "Categories gets successfully", categories})
 
@@ -16,38 +15,25 @@ export const getAllCategories = async(req,res)=>{
 
 };
 export const createCategory = async(req,res)=>{
-    try{
-        
-        const{name ,description} = req.body;
-        name.trim();
-
-        if (!name.trim()){
-            return res
-            .status(400)
-            .json({message: "you should enter a name"});
-
+    try {
+        // read data
+        const { name, description } = req.body
+        // validation
+        if (!name) {
+            return res.status(400).json({ message: "Please Add A name for category" })
         }
-        if(name.length <3){
-            return res.status(400).json({message:"category name must be more than 3 character"});
-
+        if (name.length < 3 || name.length > 20) {
+            return res.status(400).json({ message: "name must be between 3 and 20 letters" })
         }
-        if(name.length >=20){
-            return res.status(400).json({message:"category name must be less than 20 charcters"});
+        const isExist = await Category.findOne({ name })
+        if (isExist) {
+            return res.status(409).json({ message: "name is already exist, create new one!" })
         }
-        const isExist = await Category.findOne({name})
-        if(isExist){
-            return res.status(409).json({message:"this category name is already exist"});
-
+        const category = await Category.create({ name, description })
+        if (!category) {
+            return res.status(400).json({ message: "someting went wrong, try again later" })
         }
-        const category = await Category.create({name, description});
-        if(!category){
-            return res.status(400).json({message:"something went wrong! please try again later"});
-
-        }
-        console.log(category);
-        return res.status(201).json({message:"category created successfuly", category});
-
-
+        return res.status(201).json({ message: "category craete successfully", category })
     }catch(error){
          console.log(error);
          return res.status(500).json({message:"internal server error"})

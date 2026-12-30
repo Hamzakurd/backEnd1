@@ -1,5 +1,5 @@
 import express from "express";
-import { createCategory, deleteCategory, getAllCategories, getCategoryById, getCategoryByName, updateCategory} from "../config/controller/categories.Controller.js";
+import { createCategory, deleteCategory, getAllCategories, getCategoryById, getCategoryByName, updateCategory} from "../controller/categories.Controller.js";
 
 const router = express.Router()
 router.post('/category', createCategory)
